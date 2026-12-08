@@ -56,7 +56,7 @@ npm start
 
 ## API
 
-### POST /parseimage
+### POST /parse
 
 Automatically classifies an uploaded image and returns extracted data as JSON.
 
