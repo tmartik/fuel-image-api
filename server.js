@@ -20,6 +20,16 @@ import {
 
 const app = express()
 
+const trustProxy = Number(process.env.TRUST_PROXY ?? 0)
+
+if (!Number.isInteger(trustProxy) || trustProxy < 0) {
+    throw new Error("Invalid TRUST_PROXY value!")
+}
+
+console.log("Trust proxy:", trustProxy)
+app.set("trust proxy", trustProxy)
+
+
 const upload = multer({
     storage: multer.memoryStorage(),
     limits: {
@@ -61,6 +71,23 @@ async function execute(image) {
         data: result
     }
 }
+
+app.get("/health", authenticate, (req, res) => {
+    const forwarded = req.get("X-Forwarded-For")
+    const proxyChain = forwarded
+        ? forwarded.split(",").map(ip => ip.trim())
+        : []
+
+    res.json({
+        status: "ok",
+        trustProxy: app.get("trust proxy"),
+        ip: req.ip,
+        ips: req.ips,
+        remoteAddress: req.socket.remoteAddress,
+        forwardedFor: proxyChain,
+        forwardedCount: proxyChain.length
+    })
+})
 
 app.post("/parse", minuteLimiter, hourlyLimiter, dailyLimiter, authenticate, upload.single("image"), async (req, res) => {
 
@@ -125,7 +152,7 @@ if (filename) {
 
 } else {
 
-    const PORT = process.env.SERVER_PORT || 3000
+	const PORT = process.env.PORT || 3000
 
     app.listen(PORT, "0.0.0.0", () => {
         console.log(`Server running on port ${PORT}`)
