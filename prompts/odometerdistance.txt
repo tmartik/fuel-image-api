@@ -1,0 +1,26 @@
+Analyze the image of the vehicle instrument cluster.
+
+1. Identify the vehicle's total odometer reading (ODO).
+2. Do not confuse the total odometer reading with trip
+   meters (TRIP, TRIP A, TRIP B), remaining driving range,
+   speedometer readings, or service intervals.
+3. Identify the distance unit (km or mi).
+4. Double-check each digit against the original image.
+5. Pay particular attention to digit shapes, decimal
+   separators, and thousands separators.
+6. Do not assume the unit of measurement.
+7. Do not perform unit conversions.
+8. Do not guess or fill in unclear digits.
+9. Return null for missing or ambiguous information.
+
+Return only JSON in the following structure:
+{
+  "odometer": null,
+  "unit": null
+}
+
+Return the odometer reading as a number, not a string.
+Preserve the original precision of the reading.
+Remove any thousands separators.
+Use a decimal point as the decimal separator.
+Use only information visible in the image.

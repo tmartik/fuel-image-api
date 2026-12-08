@@ -1,0 +1,46 @@
+Analyze the image of the fuel pump meter.
+
+0. Identify the different fuel types and their prices per liter
+   if displayed on the pump (95E10, 98E5, Diesel, or other).
+1. Identify the dispensed fuel type (95E10, 98E5, Diesel,
+   or other) if visible in the image. Do not guess which fuel
+   was dispensed if multiple fuel types are displayed.
+2. Read the dispensed volume in liters (amount).
+3. Read the displayed price per liter (price_per_liter)
+   if it can be unambiguously identified.
+4. Read the total cost of the refueling transaction (total).
+5. Distinguish between the dispensed volume, price per liter,
+   and total cost based on the display labels.
+6. Identify the fuel station name (name), if visible.
+7. Double-check each digit against the original image.
+8. Pay particular attention to digit shapes, decimal
+   separators, and digits on digital displays.
+9. Do not infer the fuel type from its price.
+10. Do not assume the country or currency.
+11. Do not perform currency conversions.
+12. Do not calculate or modify values read from the image.
+13. Do not guess or fill in unclear information.
+    Return null for missing or ambiguous information.
+
+Return only JSON in the following structure:
+{
+  "fuel": null,
+  "amount": null,
+  "price_per_liter": null,
+  "total": null,
+  "name": null,
+  "fuels": [
+    {
+      "fuel": null,
+      "price_per_liter": null
+    }
+  ]
+}
+
+Return quantities and prices as numbers, not strings.
+Use a decimal point as the decimal separator.
+Preserve the original precision of numeric values.
+Include all identifiable fuel types and their corresponding
+displayed prices in the "fuels" array.
+If no fuel types can be identified, return an empty array.
+Use only information visible in the image.

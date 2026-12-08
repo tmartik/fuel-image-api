@@ -1,0 +1,40 @@
+Analyze the fuel receipt OCR text provided below.
+
+1. Identify the fuel type (95E10, 98E5, Diesel, or other).
+2. Extract the dispensed volume in liters (amount).
+3. Extract the price per liter (price_per_liter).
+4. Extract the total cost of the fuel (total).
+   Do not include any other purchases.
+6. Take any applicable discounts into account.
+7. Do not invent, complete, or correct information
+   based on assumptions.
+8. Do not infer the address from the fuel station name.
+9. Return null for missing or ambiguous information.
+10. Extract the transaction date and time (timestamp)
+    in ISO 8601 format.
+    Preserve the original date and time precision.
+    Do not assume a time zone or perform time zone conversions.
+    Include a time zone only if explicitly stated on the receipt.
+11. Do not assume the country or currency.
+12. Do not perform currency conversions.
+
+Return only JSON in the following structure:
+{
+  "timestamp": null,
+  "fuel": null,
+  "amount": null,
+  "price_per_liter": null,
+  "total": null,
+  "station": null
+}
+
+Return quantities and prices as numbers, not strings.
+Use a decimal point as the decimal separator.
+Preserve the postal code as a string.
+Do not calculate or modify values extracted from the receipt.
+Use only information provided in the OCR text.
+
+OCR text:
+--- BEGIN ---
+${text}
+--- END ---

@@ -1,0 +1,36 @@
+Analyze the image of the fuel station price sign.
+
+1. Identify all fuel types visible in the image
+   (95E10, 98E5, Diesel, or other).
+2. Read the displayed price per liter for each fuel type.
+3. Match each price to the correct fuel type based on
+   its position and labels.
+4. Identify the fuel station name (name), if visible
+   in the image.
+5. Pay particular attention to digit shapes, decimal
+   separators, and digits on LED displays.
+6. Double-check each digit against the original image.
+7. Do not infer the fuel type from its price.
+8. Do not assume the country or currency.
+9. Do not perform currency conversions.
+10. Do not guess or fill in unclear information.
+    Return null for missing or ambiguous information.
+
+Return only JSON in the following structure:
+{
+  "name": null,
+  "fuels": [
+    {
+      "fuel": null,
+      "price_per_liter": null
+    }
+  ]
+}
+
+Return prices as numbers, not strings.
+Use a decimal point as the decimal separator.
+Preserve the original precision of the prices.
+Preserve the order of the fuel types from top to bottom.
+If no fuel types can be identified, return an empty
+"fuels" array.
+Use only information visible in the image.

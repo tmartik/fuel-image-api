@@ -1,0 +1,20 @@
+Classify the image into one of the following categories:
+
+odometer = vehicle instrument cluster or odometer display
+sign = fuel station price board or price sign tower
+pump = fuel pump meter or display
+receipt = fuel receipt
+unknown = other or unclear image
+
+Classify the main subject of the image.
+Do not extract numbers, prices, or any other information.
+Do not guess in ambiguous cases.
+Use "unknown" if the image cannot be reliably classified.
+
+Return only the category identifier in lowercase
+as the value of "image_type", without explanations.
+
+Return JSON in the following structure:
+{
+  "image_type": null
+}
