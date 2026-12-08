@@ -36,6 +36,7 @@ Create a `.env` file in the project root:
 
 ```env
 PORT=3000
+TRUST_PROXY=1
 OPENAI_API_KEY=your_openai_api_key
 OPENAI_MODEL=gpt-4.1-mini
 API_KEYS=your_api_key_1,your_api_key_2
@@ -45,6 +46,7 @@ RATE_LIMIT_DAY=30
 ```
 
 `API_KEYS` contains a comma-separated list of accepted API keys for applications using your service. Rate limits are applied per IP address.
+`TRUST_PROXY` specifies the number of trusted reverse proxy hops used by Express to determine the client IP address for IP-based rate limiting.
 
 ## Running the server
 
